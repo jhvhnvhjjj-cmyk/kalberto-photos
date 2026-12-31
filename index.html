@@ -566,21 +566,30 @@
     }
 
     .about-photo {
-      min-height: 290px;
+      min-height: 220px;
       position: relative;
       overflow: hidden;
-      background: #0e0e0e;
+      background: #121212;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
     .about-photo img {
-      filter: brightness(0.86) contrast(1.1) saturate(0.95);
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      object-fit: contain;
+      filter: brightness(0.95) contrast(1.06);
     }
 
     .about-photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(18, 18, 18, 0.12) 0%, transparent 45%, #121212 100%);
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(18, 18, 18, 0.08) 0%, transparent 45%, rgba(18, 18, 18, 0.65) 100%);
     }
 
     .about-content {
