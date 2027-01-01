@@ -1788,6 +1788,30 @@
     function closeDepoimentos(event) {
       if (event.target === depModal) hideDepoimentos();
     }
+
+    // Notificação por e-mail ao clicar em qualquer botão do WhatsApp (FormSubmit)
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me"]');
+      if (!link) return;
+      const buttonLabel = (link.textContent || 'WhatsApp').trim().replace(/\s+/g, ' ');
+      const payload = {
+        _subject: 'Novo clique no WhatsApp — Kalberto Rodrigues Fotos',
+        _captcha: 'false',
+        _template: 'table',
+        Botao: buttonLabel,
+        Link: link.href,
+        Data_Hora: new Date().toLocaleString('pt-BR'),
+        Pagina: window.location.href
+      };
+      try {
+        fetch('https://formsubmit.co/ajax/jhvhnvhjjj@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    });
   </script>
 </body>
 </html>
